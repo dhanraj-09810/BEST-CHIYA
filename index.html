@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Chiya | Home</title>
+    <!-- Google Fonts for professional typography and Nepali Font (Noto Serif Devanagari) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Social Media & Menu Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Linked External CSS (Shared across all pages) -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER / HERO SECTION -->
+    <header class="hero">
+        <div class="navbar">
+            <div class="logo">
+                Best <span class="nepali-font">चिया</span>
+            </div>
+            <!-- Hamburger Menu Icon -->
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <!-- Sidebar Navigation Drawer -->
+        <div id="sidebar" class="sidebar">
+            <div class="close-btn" onclick="toggleMenu()">&times;</div>
+            <a href="index.html" class="active">Home</a>
+            <a href="products.html">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="cart.html">Order (Cart)</a>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <h1>Experience the Ultimate Brew</h1>
+            <p>Premium varieties of tea & dishes delivered straight to your doorstep.</p>
+            <a href="products.html" class="order-now-btn">
+                <i class="fa-solid fa-bag-shopping"></i> Order Now
+            </a>
+        </div>
+    </header>
+
+    <!-- SOCIAL MEDIA FEEDS (2 COLUMNS - MINIMIZED & PHONE FRIENDLY) -->
+    <section class="social-feeds">
+        <div class="feed-container">
+            <!-- Instagram Column -->
+            <div class="feed-column">
+                <h3><i class="fa-brands fa-instagram"></i> Instagram</h3>
+                <div class="video-wrapper">
+                    <video autoplay muted loop playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-pouring-hot-tea-into-a-cup-43187-large.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <a href="https://instagram.com/your_handle" target="_blank" class="social-link-btn">Follow</a>
+            </div>
+
+            <!-- TikTok Column -->
+            <div class="feed-column">
+                <h3><i class="fa-brands fa-tiktok"></i> TikTok</h3>
+                <div class="video-wrapper">
+                    <video autoplay muted loop playsinline>
+                        <source src="https://assets.mixkit.co/videos/preview/mixkit-steaming-cup-of-coffee-or-tea-42354-large.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <a href="https://tiktok.com/@your_handle" target="_blank" class="social-link-btn">Follow</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HERO PRODUCTS (FLIP CARDS) -->
+    <section class="hero-products">
+        <h2>Our Hero Products</h2>
+        <p class="section-subtitle">Touch or hover over a card to order</p>
+        
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=500');">
+                        <h3>Signature Masala Chiya</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Masala Chiya</h3>
+                        <p>Rich aromatic spices blended with premium local tea leaves.</p>
+                        <a href="products.html" class="card-order-btn"><i class="fa-solid fa-cart-shopping"></i> Order Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?q=80&w=500');">
+                        <h3>Special Milk Chiya</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Special Milk Chiya</h3>
+                        <p>Creamy, sweet, and perfectly brewed for the ultimate comfort.</p>
+                        <a href="products.html" class="card-order-btn"><i class="fa-solid fa-cart-shopping"></i> Order Now</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="flip-card">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=500');">
+                        <h3>Bakery & Snacks Combo</h3>
+                    </div>
+                    <div class="flip-card-back">
+                        <h3>Tea-Time Snacks</h3>
+                        <p>Freshly baked local treats paired perfectly with your hot brew.</p>
+                        <a href="products.html" class="card-order-btn"><i class="fa-solid fa-cart-shopping"></i> Order Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCATION MAP -->
+    <section class="location-map">
+        <h2>Find Us Here</h2>
+        <div class="map-container">
+            <iframe 
+                src="https://maps.google.com/maps?q=M995%2B7QW,%2044600&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                width="100%" 
+                height="350" 
+                style="border:0;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Best <span class="nepali-font">चिया</span></h3>
+                <p>Bringing authentic flavours right to your doorstep.</p>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><i class="fa-solid fa-envelope"></i> bestchiya@gmail.com</p>
+                <p><i class="fa-solid fa-location-dot"></i> Code: M995+7QW, 44600</p>
+            </div>
+            <div class="footer-socials">
+                <h4>Connect With Us</h4>
+                <div class="social-icons">
+                    <a href="https://facebook.com" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://wa.me/yournumber" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Best Chiya. All Rights Reserved. | Designed Professionally</p>
+        </div>
+    </footer>
+
+    <!-- Menu Toggle JavaScript -->
+    <script>
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.style.right === '0px') {
+                sidebar.style.right = '-280px';
+            } else {
+                sidebar.style.right = '0px';
+            }
+        }
+    </script>
+</body>
+</html>

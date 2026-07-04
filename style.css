@@ -1,0 +1,412 @@
+/* --- GLOBAL RESETS & STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #fcf9f5;
+    color: #332211;
+    overflow-x: hidden;
+}
+
+.nepali-font {
+    font-family: 'Noto Serif Devanagari', serif;
+    font-weight: 700;
+}
+
+/* --- HERO & NAVIGATION --- */
+.hero {
+    height: 85vh; /* Slightly reduced height to fit screen better on mobile */
+    background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+                url('https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?q=80&w=1600') no-repeat center center/cover;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.menu-icon {
+    color: #ffffff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.menu-icon:hover {
+    color: #f4a261;
+}
+
+/* --- SIDEBAR MENU --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 280px;
+    height: 100%;
+    background-color: #1e140a;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 80px 30px;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+}
+
+.sidebar .close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 2.5rem;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.sidebar a {
+    color: #e0d0c0;
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin: 15px 0;
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    color: #f4a261;
+    padding-left: 8px;
+}
+
+/* --- HERO TEXT --- */
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #f1e6dc;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.order-now-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #f4a261;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0 4px 15px rgba(244, 162, 97, 0.4);
+}
+
+.order-now-btn i {
+    margin-right: 8px;
+}
+
+.order-now-btn:hover {
+    background-color: #e76f51;
+    transform: translateY(-2px);
+}
+
+/* --- COMPACT SOCIAL FEEDS --- */
+.social-feeds {
+    padding: 40px 5%; /* Minimized padding */
+    background-color: #fffbf7;
+}
+
+.feed-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 800px; /* Reduced container max width to bring columns closer */
+    margin: 0 auto;
+}
+
+.feed-column {
+    background: #ffffff;
+    padding: 15px; /* Tighter container padding */
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+    text-align: center;
+}
+
+.feed-column h3 {
+    margin-bottom: 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: #443322;
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 260px; /* Limits video size on desktop & mobile */
+    aspect-ratio: 9 / 16;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto 15px auto; /* Centers the clean layout */
+    background-color: #000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.social-link-btn {
+    display: inline-block;
+    padding: 8px 18px;
+    border: 1.5px solid #332211;
+    text-decoration: none;
+    color: #332211;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.social-link-btn:hover {
+    background-color: #332211;
+    color: #ffffff;
+}
+
+/* --- HERO PRODUCTS (FLIP CARDS) --- */
+.hero-products {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.hero-products h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+.section-subtitle {
+    color: #776655;
+    margin-bottom: 35px;
+    font-size: 0.9rem;
+    font-style: italic;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.flip-card {
+    background-color: transparent;
+    height: 340px; /* Scaled down heights */
+    perspective: 1000px; 
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px;
+}
+
+.flip-card-front {
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.flip-card-front h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.flip-card-back {
+    background-color: #2b1a09;
+    color: #fcf9f5;
+    transform: rotateY(180deg);
+    justify-content: center;
+}
+
+.flip-card-back h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.flip-card-back p {
+    font-size: 0.85rem;
+    color: #d2c4b4;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+.card-order-btn {
+    padding: 8px 20px;
+    background-color: #f4a261;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    font-size: 0.85rem;
+}
+
+/* --- LOCATION MAP --- */
+.location-map {
+    padding: 40px 5% 0 5%;
+    text-align: center;
+}
+
+.location-map h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.map-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+}
+
+/* --- FOOTER --- */
+footer {
+    background-color: #1a1008;
+    color: #e5dcd3;
+    padding: 50px 5% 20px 5%;
+    margin-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid #332214;
+    padding-bottom: 30px;
+}
+
+.footer-brand h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.footer-brand p {
+    font-size: 0.9rem;
+}
+
+.footer-contact h4, .footer-socials h4 {
+    color: #ffffff;
+    margin-bottom: 12px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.footer-contact p {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+.footer-contact i {
+    margin-right: 8px;
+    color: #f4a261;
+}
+
+.social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: #2b1a09;
+    color: #ffffff;
+    border-radius: 50%;
+    margin-right: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: #f4a261;
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 15px;
+    font-size: 0.8rem;
+    color: #8c7e70;
+}
+
+/* --- RESPONSIVE SCREEN OPTIMIZATIONS --- */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+    .video-wrapper {
+        max-width: 200px; /* Even smaller, standard native look on mobile phones */
+    }
+}
