@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Chiya | Products Menu</title>
+    <!-- Google Fonts & Font Awesome for absolute design match -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght=400;700&family=Playfair+Display:ital,wght=0,400..900;1,400..900&family=Poppins:wght=300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Links directly to your exact same home page layout styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Extra custom styling elements for products logic while maintaining absolute design theme sync */
+        .products-hero {
+            height: 45vh !important;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=1200') no-repeat center center/cover !important;
+        }
+        .menu-section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #1a1008;
+            margin: 30px 0 15px 0;
+            border-bottom: 2px solid #f4a261;
+            padding-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .menu-item-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s ease;
+            border: 1px solid #f1e6dc;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-3px);
+        }
+        .menu-item-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background-color: #eee;
+        }
+        .menu-item-details {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .menu-item-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #332211;
+        }
+        .menu-item-price {
+            color: #e76f51;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            margin-top: auto;
+            justify-content: space-between;
+            background: #fffbf7;
+            padding: 5px 10px;
+            border-radius: 30px;
+            border: 1px solid #e5dcd3;
+        }
+        .qty-btn {
+            background: #f4a261;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .qty-btn:hover { background: #e76f51; }
+        .qty-val {
+            font-weight: 600;
+            font-size: 1rem;
+            width: 30px;
+            text-align: center;
+        }
+        /* Sticky bottom calculation tracker for quick checkout */
+        .calc-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #1a1008;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 99;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+        }
+        .calc-total { font-size: 1.2rem; font-weight: 600; }
+        .calc-total span { color: #f4a261; font-weight: 700; }
+        .checkout-btn {
+            background: #f4a261;
+            color: white;
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .checkout-btn:hover { background: #e76f51; }
+        .main-menu-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 5% 100px 5%;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR HEADER -->
+    <header class="hero products-hero">
+        <div class="navbar">
+            <div class="logo">
+                Best <span class="nepali-font">चिया</span>
+            </div>
+            <div class="menu-icon" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <!-- Sidebar Drawer Navigation Links -->
+        <div id="sidebar" class="sidebar">
+            <div class="close-btn" onclick="toggleMenu()">&times;</div>
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="about.html">About Us</a>
+            <a href="cart.html">Order (Cart)</a>
+        </div>
+
+        <div class="hero-content">
+            <h1>Our Menu</h1>
+            <p>Select your favorite dishes and order fresh to your doorstep.</p>
+        </div>
+    </header>
+
+    <!-- PRODUCT CATALOG & REAL-TIME MENU ITEMS GRID -->
+    <main class="main-menu-container">
+        
+        <!-- SECTION 1: CHIYA -->
+        <h2 class="menu-section-title">चिया <i class="fa-solid fa-mug-hot"></i></h2>
+        <div class="menu-grid">
+            <div class="menu-item-card" data-name="Premium Chiya" data-price="60">
+                <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=400" alt="Premium Chiya" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Premium <span class="nepali-font">चिया</span></span>
+                    <span class="menu-item-price">Rs. 60</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Masala Chiya" data-price="45">
+                <img src="https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?q=80&w=400" alt="Masala Chiya" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Masala <span class="nepali-font">चिया</span></span>
+                    <span class="menu-item-price">Rs. 45</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Lemon Chiya" data-price="35">
+                <img src="https://images.unsplash.com/photo-1512275015640-b2fb02f25d33?q=80&w=400" alt="Lemon Chiya" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Lemon <span class="nepali-font">चिया</span></span>
+                    <span class="menu-item-price">Rs. 35</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Black Chiya" data-price="25">
+                <img src="https://images.unsplash.com/photo-1627850604058-5a07c924ed93?q=80&w=400" alt="Black Chiya" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Black <span class="nepali-font">चिया</span></span>
+                    <span class="menu-item-price">Rs. 25</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Hot Lemon Chiya" data-price="40">
+                <img src="https://images.unsplash.com/photo-1606791422814-b32c705e3e2f?q=80&w=400" alt="Hot Lemon Chiya" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Hot Lemon <span class="nepali-font">चिया</span></span>
+                    <span class="menu-item-price">Rs. 40</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Hot Lemon with Honey Chiya" data-price="95">
+                <img src="https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?q=80&w=400" alt="Hot Lemon with Honey Chiya" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Hot lemon with honey <span class="nepali-font">चिया</span></span>
+                    <span class="menu-item-price">Rs. 95</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: SPECIALS -->
+        <h2 class="menu-section-title">Our Special <i class="fa-solid fa-star"></i></h2>
+        <div class="menu-grid">
+            <div class="menu-item-card" data-name="Our Special Matka Chiya" data-price="90">
+                <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=400" alt="Our Special" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Our Special Premium Matka Blend</span>
+                    <span class="menu-item-price">Rs. 90</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: BREAKFAST -->
+        <h2 class="menu-section-title">Breakfast <i class="fa-solid fa-egg"></i></h2>
+        <div class="menu-grid">
+            <div class="menu-item-card" data-name="Breakfast with Omlete" data-price="80">
+                <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?q=80&w=400" alt="Breakfast with Omlete" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Breakfast with omlete</span>
+                    <span class="menu-item-price">Rs. 80</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Scramble Egg Toast" data-price="140">
+                <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?q=80&w=400" alt="Scramble egg toast" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Scramble egg toast with jam / butter</span>
+                    <span class="menu-item-price">Rs. 140</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Chicken Sandwich" data-price="120">
+                <img src="https://images.unsplash.com/photo-1567234669013-216f9aa33215?q=80&w=400" alt="Chicken Sandwich" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Chicken Sandwich</span>
+                    <span class="menu-item-price">Rs. 120</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Veg Sandwich" data-price="80">
+                <img src="https://images.unsplash.com/photo-1592417817098-8f3d6eb19675?q=80&w=400" alt="Veg Sandwich" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Veg Sandwich</span>
+                    <span class="menu-item-price">Rs. 80</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Club Sandwich" data-price="250">
+                <img src="https://images.unsplash.com/photo-1550507992-04d7450943da?q=80&w=400" alt="Club Sandwich" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Club Sandwich</span>
+                    <span class="menu-item-price">Rs. 250</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 4: VEG SNACKS -->
+        <h2 class="menu-section-title">Veg Snacks <i class="fa-solid fa-seedling"></i></h2>
+        <div class="menu-grid">
+            <div class="menu-item-card" data-name="Veg Pakoda" data-price="80">
+                <img src="https://images.unsplash.com/photo-1601050690597-df056fb4ce78?q=80&w=400" alt="Veg Pakoda" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Veg Pakoda</span>
+                    <span class="menu-item-price">Rs. 80</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Cheese Pakoda" data-price="400">
+                <img src="https://images.unsplash.com/photo-1548340748-6d2b7d7db701?q=80&w=400" alt="Cheese Pakoda" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Cheese Pakoda</span>
+                    <span class="menu-item-price">Rs. 400</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="French Fry" data-price="120">
+                <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?q=80&w=400" alt="French Fry" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">French Fry</span>
+                    <span class="menu-item-price">Rs. 120</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Mustang Aalu" data-price="140">
+                <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=400" alt="Mustang Aalu" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Mustang Aalu</span>
+                    <span class="menu-item-price">Rs. 140</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Paneer Tikka" data-price="250">
+                <img src="https://images.unsplash.com/photo-1567184109411-b280626c6113?q=80&w=400" alt="Paneer Tikka" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Paneer Tikka</span>
+                    <span class="menu-item-price">Rs. 250</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Paneer Chilly" data-price="300">
+                <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=400" alt="Paneer Chilly" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Paneer Chilly</span>
+                    <span class="menu-item-price">Rs. 300</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Kaju Fry" data-price="500">
+                <img src="https://images.unsplash.com/photo-1600189020840-e9918c25269d?q=80&w=400" alt="Kaju Fry" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Kaju Fry</span>
+                    <span class="menu-item-price">Rs. 500</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: NON-VEG SNACKS -->
+        <h2 class="menu-section-title">Non-Veg Snacks <i class="fa-solid fa-drumstick-bite"></i></h2>
+        <div class="menu-grid">
+            <div class="menu-item-card" data-name="Sausage Chilly" data-price="200">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=400" alt="Sausage Chilly" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Sausage Chilly</span>
+                    <span class="menu-item-price">Rs. 200</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Chicken Chilly" data-price="250">
+                <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=400" alt="Chicken Chilly" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Chicken Chilly</span>
+                    <span class="menu-item-price">Rs. 250</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Sausage Fry" data-price="150">
+                <img src="https://images.unsplash.com/photo-1532242110190-25bc3ef21f92?q=80&w=400" alt="Sausage Fry" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Sausage Fry</span>
+                    <span class="menu-item-price">Rs. 150</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Sausage Stick Buff/Chicken" data-price="50">
+                <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?q=80&w=400" alt="Sausage Stick" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Sausage Stick Buff/Chicken</span>
+                    <span class="menu-item-price">Rs. 50</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Chicken Stick" data-price="80">
+                <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?q=80&w=400" alt="Chicken Stick" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Chicken Stick <span style="font-size:0.85rem; color:#776655;">(Per Stick)</span></span>
+                    <span class="menu-item-price">Rs. 80</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-item-card" data-name="Fish Fry" data-price="90">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=400" alt="Fish Fry" class="menu-item-img">
+                <div class="menu-item-details">
+                    <span class="menu-item-name">Fish Fry <span style="font-size:0.85rem; color:#776655;">(Per Piece)</span></span>
+                    <span class="menu-item-price">Rs. 90</span>
+                    <div class="quantity-control">
+                        <span>Quantity:</span>
+                        <div class="control-buttons">
+                            <button class="qty-btn minus">-</button>
+                            <span class="qty-val">0</span>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- REAL-TIME TRACKER & ORDER NOW ACTION BAR -->
+    <div class="calc-bar">
+        <div class="calc-total">Total Amount: Rs. <span id="total-price-display">0</span></div>
+        <a href="cart.html" class="checkout-btn" id="order-now-link">
+            Order Now <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <!-- AUTO-CALCULATION & SIDEBAR JAVASCRIPT LOGIC -->
+    <script>
+        // Sidebar Menu Trigger Toggle
+        function toggleMenu() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.style.right = (sidebar.style.right === '0px') ? '-280px' : '0px';
+        }
+
+        // Live Dynamic Cost Calculation Engine
+        const totalDisplay = document.getElementById('total-price-display');
+        let orderData = {};
+
+        document.querySelectorAll('.menu-item-card').forEach(card => {
+            const name = card.getAttribute('data-name');
+            const price = parseInt(card.getAttribute('data-price'));
+            const qtyVal = card.querySelector('.qty-val');
+            const plusBtn = card.querySelector('.plus');
+            const minusBtn = card.querySelector('.minus');
+
+            plusBtn.addEventListener('click', () => {
+                let qty = parseInt(qtyVal.textContent);
+                qty++;
+                qtyVal.textContent = qty;
+                orderData[name] = { price: price, quantity: qty };
+                calculateTotal();
+            });
+
+            minusBtn.addEventListener('click', () => {
+                let qty = parseInt(qtyVal.textContent);
+                if (qty > 0) {
+                    qty--;
+                    qtyVal.textContent = qty;
+                    if (qty === 0) {
+                        delete orderData[name];
+                    } else {
+                        orderData[name] = { price: price, quantity: qty };
+                    }
+                    calculateTotal();
+                }
+            });
+        });
+
+        function calculateTotal() {
+            let grandTotal = 0;
+            for (const item in orderData) {
+                grandTotal += orderData[item].price * orderData[item].quantity;
+            }
+            totalDisplay.textContent = grandTotal;
+            // Saves data securely so the next check-out page ("cart.html") can read it automatically
+            localStorage.setItem('currentOrderTotal', grandTotal);
+            localStorage.setItem('orderItemsDetails', JSON.stringify(orderData));
+        }
+    </script>
+</body>
+</html>
